@@ -1,0 +1,23 @@
+void setup() {
+  // This tells the Arduino that pins 2, 3, 4, 5, 6, 7, 8, 9, 10, and 11 are outputs
+  for (int pin = 2; pin <= 11; pin++) {
+    pinMode(pin, OUTPUT);
+  }
+}
+
+void loop() {
+  // 1. Move the light from Pin 2 to Pin 11 (Left to Right)
+  for (int pin = 2; pin <= 11; pin++) {
+    digitalWrite(pin, HIGH); // Turn LED on
+    delay(100);              // Wait a split second
+    digitalWrite(pin, LOW);  // Turn LED off
+  }
+
+  // 2. Move the light from Pin 10 back to Pin 3 (Right to Left)
+  // We start at 10 and end at 3 so we don't double-blink the ends!
+  for (int pin = 10; pin >= 3; pin--) {
+    digitalWrite(pin, HIGH); // Turn LED on
+    delay(100);              // Wait a split second
+    digitalWrite(pin, LOW);  // Turn LED off
+  }
+}
